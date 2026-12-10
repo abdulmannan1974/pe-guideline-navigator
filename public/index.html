@@ -222,7 +222,7 @@
     }
 
     /* Abbreviation grid */
-    .abbr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; }
+    .abbr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 8px; }
     .abbr-item {
       display: flex;
       align-items: baseline;
@@ -329,6 +329,8 @@
       .tbl { font-size: .72rem; }
       .tbl th, .tbl td { padding: 6px 8px; }
       .branding-bar { font-size: 0.78rem; gap: 6px; }
+      /* On phones the bar wraps onto three lines, so the dividers would dangle at line ends. */
+      .branding-bar .brand-sep { display: none; }
     }
   </style>
 </head>
@@ -353,7 +355,7 @@
       </div>
     </div>
 
-    <p class="text-sm mt-1 max-w-3xl mx-auto leading-relaxed whitespace-nowrap" style="color:#64748b;">
+    <p class="text-sm mt-1 max-w-3xl mx-auto leading-relaxed md:whitespace-nowrap" style="color:#64748b;">
       International Guideline Recommendations for Acute Pulmonary Embolism: <span class="text-gradient-gold font-semibold">Harmony, Dissonance &amp; Silence</span>
     </p>
   </header>
