@@ -336,6 +336,26 @@
       /* On phones the bar wraps onto three lines, so the dividers would dangle at line ends. */
       .branding-bar .brand-sep { display: none; }
     }
+    /* Back to top */
+    .to-top {
+      position: fixed; right: 24px; bottom: 24px; z-index: 50;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 16px 10px 12px; min-height: 44px; border-radius: 999px;
+      background: linear-gradient(135deg, #991b1b, #dc2626); color: #fff;
+      font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; text-decoration: none;
+      box-shadow: 0 8px 24px rgba(127,29,29,0.3);
+      opacity: 0; visibility: hidden; transform: translateY(12px);
+      transition: opacity .2s ease, transform .2s ease, visibility .2s;
+    }
+    .to-top.show { opacity: 1; visibility: visible; transform: none; }
+    .to-top:hover { filter: brightness(0.92); }
+    .to-top:focus-visible { outline: 3px solid #1e293b; outline-offset: 3px; }
+    .to-top svg { width: 18px; height: 18px; flex-shrink: 0; }
+    @media(max-width:768px) {
+      .to-top { right: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); padding: 0; width: 48px; height: 48px; justify-content: center; }
+      .to-top span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    }
+    @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
   </style>
 </head>
 <body>
@@ -1309,7 +1329,29 @@ flowchart TD
 
 </div>
 
+<a href="#top" class="to-top" id="to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+  <span>Top</span>
+</a>
+
 <script>
+// Back to top: show after scrolling past the header, return to the top on click
+(function () {
+  const btn = document.getElementById('to-top');
+  const header = document.querySelector('header');
+  const threshold = () => (header ? header.offsetHeight : 0) + 300;
+  const update = () => btn.classList.toggle('show', window.scrollY > threshold());
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    const first = document.querySelector('.tab-btn.active') || document.querySelector('.tab-btn');
+    if (first) first.focus({ preventScroll: true });
+  });
+})();
+
 // ═══════════════════════════════════════
 // TAB NAVIGATION
 // ═══════════════════════════════════════
@@ -1449,4 +1491,4 @@ observer.observe(document.getElementById('tabContent'), {childList:true,subtree:
 
 </body>
 </html>
-<\!-- PE Guideline Navigator v1.1 -->
+<!-- PE Guideline Navigator v1.1 -->
